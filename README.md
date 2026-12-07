@@ -73,4 +73,4 @@ Known limits, since it was a class project: passwords are hashed with unsalted S
 
 ## Team
 
-Built in fall 2022 by [Stimils02](https://github.com/Stimils02), [Rebecca Williams](https://github.com/rwilliams4746), amritavivek and Aakash Jariwala. I worked across the frontend and backend.
+Built in fall 2022 by [Sujal Timilsina](https://github.com/Stimils02), [Rebecca Williams](https://github.com/rwilliams4746), Amrita Vivek and Aakash Jariwala. I worked across the frontend and backend.
