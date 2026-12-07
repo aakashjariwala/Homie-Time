@@ -18,3 +18,6 @@ node_modules/
 .shipshape/
 .env
 .env.local
+
+# The original team virtualenv (recreate it with pip install -r requirements.txt)
+environment/
