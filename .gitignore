@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local data (demo mode and uploads)
+348-proj/hometime/demo.sqlite3
+348-proj/hometime/demo-media/
+
+# Node (Tailwind build)
+node_modules/
+
+# macOS
+.DS_Store
+
+# Shipshape working files
+.shipshape/
+.env
+.env.local
