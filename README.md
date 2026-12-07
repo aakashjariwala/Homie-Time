@@ -52,6 +52,8 @@ Open http://localhost:8000 and log in as `demo` / `homietime`. Run `seed_demo` a
 
 Without `--settings`, the app uses the `db.sqlite3` file from the course.
 
+It runs with a placeholder secret key on your machine. Anywhere else, set `DJANGO_SECRET_KEY`.
+
 The Tailwind CSS is already built into `theme/static/css/dist/`. To change styles, run `npm install` and `npm run dev` in `theme/static_src/`.
 
 ## How it works
