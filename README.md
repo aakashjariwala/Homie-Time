@@ -8,6 +8,7 @@
 
 [Run it](#run-it) · [How it works](#how-it-works) · [Team](#team)
 
+[![CI](https://github.com/aakashjariwala/Homie-Time/actions/workflows/ci.yml/badge.svg)](https://github.com/aakashjariwala/Homie-Time/actions/workflows/ci.yml)
 ![Django](https://img.shields.io/badge/Django_4-092E20?logo=django&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
