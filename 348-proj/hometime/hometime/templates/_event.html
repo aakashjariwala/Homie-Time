@@ -1,0 +1,14 @@
+{% load homie %}<div class="event t-{{ e.type|type_slug }}">
+  <div class="event-time">{{ e.start_time|time12 }}<span>{{ e.end_time|time12 }}</span></div>
+  <div class="event-body">
+    <div class="event-name">{{ e.name }}{% if e.type %}<span class="chip">{{ e.type }}</span>{% endif %}</div>
+    {% if e.notes %}<div class="event-notes">{{ e.notes }}</div>{% endif %}
+  </div>
+  {% if actions %}<div class="event-actions">
+    <a class="btn btn-ghost btn-sm" href="{% url 'editEvent' e.event_id %}">Edit</a>
+    <form method="post" action="{% url 'deleteEvent' e.event_id %}" onsubmit="return confirm('Delete {{ e.name|escapejs }}?')">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button class="btn btn-ghost btn-sm danger">Delete</button>
+    </form>
+  </div>{% endif %}
+</div>

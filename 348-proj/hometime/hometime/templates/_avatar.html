@@ -1,0 +1,1 @@
+{% load homie %}{% if u.profile_pic %}<img class="avatar avatar-{{ size|default:'md' }}" src="{{ u.profile_pic.url }}" alt="">{% else %}<span class="avatar avatar-{{ size|default:'md' }}" style="--hue: {{ u|avatar_color }}" aria-hidden="true">{{ u|initials }}</span>{% endif %}
