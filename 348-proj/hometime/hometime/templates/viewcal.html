@@ -1,424 +1,54 @@
-{% load static tailwind_tags %} {% tailwind_css %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>View Calendar</title>
+{% extends "layout.html" %}
+{% block title %}Calendar{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% if selected %}{{ selected|date:"l, F j" }}{% else %}Your calendar{% endif %}</h1>
+    <p class="sub">{% if selected %}<a class="link" href="{% url 'view' %}?month={{ month|date:'Y-m' }}">Show every event</a>{% else %}Pick a day to see just that day.{% endif %}</p>
+  </div>
+  <a class="btn" href="{% url 'createEvent' %}{% if selected %}?day={{ selected|date:'Y-m-d' }}{% endif %}">+ Add event{% if selected %} on {{ selected|date:"M j" }}{% endif %}</a>
+</div>
 
-    <!-- Google Font Link for Icons -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
-
-
-    <style>
-
-        html, body {
-            height: 100%;
-            
-            display: flex;
-            flex-direction: column;
-        }
-
-        body > * {
-            flex-shrink: 0;
-        }
-
-        /*html,body { height:100%; } */
-    
-        #grad1 {
-            min-height: 100vh;
-            background-color: #D0E6E6; /* For browsers that do not support gradients */
-            background-image: linear-gradient(to bottom right, #D0E6E6, #DAE1F5);
-        }
-
-        body {
-            color: #707070;
-            font-size: 20;
-        }
-        
-        h1 {
-            color: #707070;
-            font-size: 48;
-            margin-top: 1.5%;
-            margin-left: 15%;
-        }
-
-        div1 {
-            height: 15%;
-            display: flex;
-            flex-direction: row;
-        }
-
-        div2 {
-            background-color: white;
-            height: 85%;
-            width: 100%;
-            border-radius: 85px 85px 0px 0px;
-            flex-grow: 1;
-            padding: 0px 125px 125px 125px;
-        }
-
-        div4 {
-            height: 100%;
-            width: 65%;
-        }
-
-        div3 {
-            border-color: #707070;
-            border-width: 3pt;
-            border-radius: 20px;
-            margin-top: 2%;
-            height: 90%;
-            width: 100%;
-        }
-
-        div6 {
-            margin-top: 2%;
-            height: 90%;
-            width: 100%;
-        }
-  
-        div5 {
-            margin-right: -50%;
-            margin-bottom: 5%;
-            margin-left: 5%;
-            display: flex;
-            flex-direction: column;
-            align-self: flex-end;
-        }
-
-        .event {  
-            display: flex;        
-            flex-direction: row; 
-            padding: 1%;
-            height: 100%;
-            width: 700px;
-            overflow-y: scroll;
-        }
-
-        .button {
-            background-color: #BFD8E3; /* Green */
-            border: none;
-            padding: 10px 32px;
-            text-align: left;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 20;
-            width: 500px;
-            height: 50px;
-            border-radius: 15px;
-            justify-content: center;
-            margin-bottom: 2%;
-        }
-
-        .profile-image{
-			background-color: #F0F0F0;
-			width: 80px;
-			height: 80px;
-			border-radius: 50%;
-            margin-left: 4%;
-            margin-right: -10%;
-            margin-top: 1%;
-		}
-
-        .flex-container {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .flex-container4 {
-            display: flex;
-            flex-direction: row;
-        }
-
-        .flex-container > divEvent {
-            display: flex;
-            flex-direction: row;
-            margin: 2%;
-        }
-
-        .time {
-            margin-top: 10%;
-        }
-
-        /* New stuff (experiemental) */
-        .wrapper{
-            width: 450px;
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
-            height: 450px;
-        }
-        .wrapper header{
-            display: flex;
-            align-items: center;
-            padding: 25px 30px 10px;
-            justify-content: space-between;
-        }
-        header .icons{
-            display: flex;
-        }
-        header .icons span{
-            height: 38px;
-            width: 38px;
-            margin: 0 1px;
-            cursor: pointer;
-            color: #878787;
-            text-align: center;
-            line-height: 38px;
-            font-size: 1.9rem;
-            user-select: none;
-            border-radius: 50%;
-        }
-        .icons span:last-child{
-            margin-right: -10px;
-        }
-        header .icons span:hover{
-            background: #f2f2f2;
-        }
-        header .current-date{
-            font-size: 1.45rem;
-            font-weight: 500;
-        }
-        .calendar{
-            padding: 20px;
-        }
-        .calendar ul{
-            display: flex;
-            flex-wrap: wrap;
-            list-style: none;
-            text-align: center;
-        }
-        .calendar .days{
-            margin-bottom: 20px;
-        }
-        .calendar li{
-            color: #333;
-            width: calc(100% / 7);
-            font-size: 1.07rem;
-        }
-        .calendar .weeks li{
-            font-weight: 500;
-            cursor: default;
-        }
-        .calendar .days li{
-            z-index: 1;
-            cursor: pointer;
-            position: relative;
-            margin-top: 30px;
-        }
-        .days li.inactive{
-            color: #aaa;
-        }
-        .days li.active{
-            color: #fff;
-        }
-        .days li::before{
-            position: absolute;
-            content: "";
-            left: 50%;
-            top: 50%;
-            height: 40px;
-            width: 40px;
-            z-index: -1;
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-        }
-        .days li.active::before{
-            background: #accad7;
-        }
-        .days li:not(.active):hover::before{
-            background: #f2f2f2;
-        }
-
-        .editBtn {
-            background-color: #6ebc56; /* Green */
-            color: #F0F0F0;
-            border: none;
-            padding: 10px 10px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 20;
-            height: 50px;
-            border-radius: 15px;
-            justify-content: center;
-            width: 9%;
-            margin-left: 1%;
-        }
-
-        .deleteBtn {
-            background-color: #e26a5f; /* Red */
-            color: #F0F0F0;
-            border: none;
-            padding: 10px 10px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 20;
-            height: 50px;
-            border-radius: 15px;
-            justify-content: center;
-            width: 12%;
-            margin-left: 1%;
-        }
-
-        .xout {
-            margin-top: 2%;
-			margin-bottom: -6%;
-            margin-left: 3%;
-            z-index: 2;
-		}
-
-        .eventInd {
-            display: flex;
-            flex-direction: row;
-        }
-
-    </style>
-</head>
-<body id="grad1">
-
-
-    <div1>
-        <div class="profile-image" onclick="location.href = '../profile/' ">
-            <!-- put pfp here -->
-                {% if custom_image %}
-                <img
-                id="profile-image"
-                name="upload_picture"
-                src="{{custom_image.url}}"
-            />
+<div class="grid-2">
+  <section class="card">
+    {% for section in sections %}
+      <div class="section">
+        {% if section.title %}<h2>{{ section.title }}</h2>{% endif %}
+        {% for day, events in section.groups %}
+          <div class="day-group">
+            {% if not selected %}<div class="day-label">{% if day %}{{ day|date:"l" }} <span>{{ day|date:"F j, Y" }}{% if day == today %} · Today{% endif %}</span>{% else %}Unknown day{% endif %}</div>{% endif %}
+            {% if events %}
+              <div class="events">{% for e in events %}{% include "_event.html" with actions=True %}{% endfor %}</div>
+            {% else %}
+              <div class="empty">Nothing on this day.<br><a class="btn btn-sm" href="{% url 'createEvent' %}?day={{ day|date:'Y-m-d' }}">Add an event</a></div>
             {% endif %}
-        </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% empty %}
+      <div class="empty">No events yet.<br><a class="btn btn-sm" href="{% url 'createEvent' %}">Add your first event</a></div>
+    {% endfor %}
+  </section>
 
-        <h1>View Calendar</h1>
-    </div1>
-
-    <button class="xout" onclick="location.href = '../home/'">
-        <img src="{% static '/icons/x_out.png' %}" class="image"></img>
-    </button>
-
-    <div2>
-        <br><br>
-        <div4 class="flex-container4">
-            <div6 class="flex-container">
-                <label>Events for Day MM/DD/YYYY:</label>
-                <div3 class="flex-container">
-                    <div class="event">
-                        <form method="POST">
-                            {% csrf_token %}
-                            {% for event in events %}
-                                <div class="eventInd">
-                                    <button class="button button1"> {{event.name}}: {{event.day}} from {{event.start_time}} to {{event.end_time}} </button>
-                                    <a href="{% url 'editEvent' event.event_id %}" class="editBtn"> Edit </a>
-                                    <a href="{% url 'deleteEvent' event.event_id %}" class="deleteBtn"> Delete </a>
-                                </div>
-                            {% endfor %}
-                            
-                        </form>
-                    </div>
-                    
-                    {% comment %}
-                    <div class="event">
-                        <button class="button button1" onclick="location.href = '../editEvent/'">
-                        {{name}} {{type}}: {{day}} from {{start_time}} to {{end_time}}
-                        </button>
-                        <button class="button button1" onclick="location.href = '../editEvent/'">
-                            {{name}} {{type}}: {{day}} from {{start_time}} to {{end_time}}
-                        </button>
-                    </div>
-                    {% endcomment %}
-                </div3>
-            </div6>
-            <div5>
-                <div class="wrapper">
-                    <header>
-                    <p class="current-date"></p>
-                    <div class="icons">
-                        <span id="prev" class="material-symbols-rounded">chevron_left</span>
-                        <span id="next" class="material-symbols-rounded">chevron_right</span>
-                    </div>
-                    </header>
-                    <div class="calendar">
-                    <ul class="weeks">
-                        <li>Sun</li>
-                        <li>Mon</li>
-                        <li>Tue</li>
-                        <li>Wed</li>
-                        <li>Thu</li>
-                        <li>Fri</li>
-                        <li>Sat</li>
-                    </ul>
-                    <ul class="days"></ul>
-                    </div>
-                </div>
-
-                
-                <div class="time">
-                    <label>Select Day to View Events for:</label>
-                    <input type="date" id="Time" name="Time">
-                </div>
-            </div5>
-        </div4>
-    </div2>
-
-    <script>
-
-        
-
-        // ! Make this code more "mine"
-
-        const daysTag = document.querySelector(".days"),
-        currentDate = document.querySelector(".current-date"),
-        prevNextIcon = document.querySelectorAll(".icons span");
-
-        // getting new date, current year and month
-        let date = new Date(),
-        currYear = date.getFullYear(),
-        currMonth = date.getMonth();
-        // storing full name of all months in array
-        const months = ["January", "February", "March", "April", "May", "June", "July",
-                    "August", "September", "October", "November", "December"];
-        const renderCalendar = () => {
-            let firstDayofMonth = new Date(currYear, currMonth, 1).getDay(), // getting first day of month
-            lastDateofMonth = new Date(currYear, currMonth + 1, 0).getDate(), // getting last date of month
-            lastDayofMonth = new Date(currYear, currMonth, lastDateofMonth).getDay(), // getting last day of month
-            lastDateofLastMonth = new Date(currYear, currMonth, 0).getDate(); // getting last date of previous month
-            let liTag = "";
-            for (let i = firstDayofMonth; i > 0; i--) { // creating li of previous month last days
-                liTag += `<li class="inactive">${lastDateofLastMonth - i + 1}</li>`;
-            }
-            for (let i = 1; i <= lastDateofMonth; i++) { // creating li of all days of current month
-                // adding active class to li if the current day, month, and year matched
-                let isToday = i === date.getDate() && currMonth === new Date().getMonth() 
-                            && currYear === new Date().getFullYear() ? "active" : "";
-                liTag += `<li class="${isToday}">${i}</li>`;
-            }
-            for (let i = lastDayofMonth; i < 6; i++) { // creating li of next month first days
-                liTag += `<li class="inactive">${i - lastDayofMonth + 1}</li>`
-            }
-            currentDate.innerText = `${months[currMonth]} ${currYear}`; // passing current mon and yr as currentDate text
-            daysTag.innerHTML = liTag;
-        }
-        renderCalendar();
-        prevNextIcon.forEach(icon => { // getting prev and next icons
-            icon.addEventListener("click", () => { // adding click event on both icons
-                // if clicked icon is previous icon then decrement current month by 1 else increment it by 1
-                currMonth = icon.id === "prev" ? currMonth - 1 : currMonth + 1;
-                if(currMonth < 0 || currMonth > 11) { // if current month is less than 0 or greater than 11
-                    // creating a new date of current year & month and pass it as date value
-                    date = new Date(currYear, currMonth);
-                    currYear = date.getFullYear(); // updating current year with new date year
-                    currMonth = date.getMonth(); // updating current month with new date month
-                } else {
-                    date = new Date(); // pass the current date as date value
-                }
-                renderCalendar(); // calling renderCalendar function
-            });
-        });
-    </script>
- 
-</body>
-</html>
+  <aside class="card">
+    <div class="month-head">
+      <div class="month-title">{{ month|date:"F Y" }}</div>
+      <div class="month-nav">
+        <a class="icon-btn" href="?month={{ prev_month }}" aria-label="Previous month">‹</a>
+        <a class="icon-btn" href="?month={{ next_month }}" aria-label="Next month">›</a>
+      </div>
+    </div>
+    <div class="month">
+      <div class="dow">SUN</div><div class="dow">MON</div><div class="dow">TUE</div><div class="dow">WED</div><div class="dow">THU</div><div class="dow">FRI</div><div class="dow">SAT</div>
+      {% for week in weeks %}{% for d in week %}
+        <a class="daycell{% if d.out %} out{% endif %}{% if d.today %} today{% endif %}{% if d.selected %} selected{% endif %}" href="?day={{ d.date|date:'Y-m-d' }}&month={{ month|date:'Y-m' }}" aria-label="{{ d.date|date:'F j' }}">
+          {{ d.date.day }}{% if d.dots %}<span class="dots">{% for _ in d.dots %}<i></i>{% endfor %}</span>{% endif %}
+        </a>
+      {% endfor %}{% endfor %}
+    </div>
+    <div class="legend">
+      <span class="t-class">Class</span><span class="t-workout">Workout</span><span class="t-study">Study</span><span class="t-sports">Sports</span><span class="t-meeting">Meeting</span><span class="t-social">Social</span>
+    </div>
+  </aside>
+</div>
+{% endblock %}

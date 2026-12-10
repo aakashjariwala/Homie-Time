@@ -1,212 +1,57 @@
-{% load static tailwind_tags %} {% tailwind_css %}
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<title>Create Account</title>
-	</head>
-	<style>
-		.nav{
-			display: flex;
-			position: relative;
-			padding-top: 5px;
-			border-radius: 15px;
-			color: #707070;
-            font-size: 48;
-            margin-top: 1.5%;
-            margin-left: 15%;
-
-		}
-
-		.box{
-			display: block;
-			position: relative;
-			height: 1000px;
-			margin-top: 20px;
-			background-color: white;
-			border-top-left-radius: 100px;
-			border-top-right-radius: 100px;
-			overflow: hidden;
-		}
-
-		.form{
-			display: flex;
-			flex-direction: row;
-			justify-content:flex-end;
-			margin-top: 30px;
-			margin: 30px;
-			height: 80%;
-			width: 50%;
-	
-		}
-
-		.form .display{
-			display: flex;
-			flex-direction: column;
-			/*position: relative;
-			outline: 2px solid red; */
-			height: 650px;
-			width: 50%;
-			left: 300px;
-			margin-top: 40px;
-			padding-top: 50px;
-		
-		}
-
-		/*
-		.user{
-			outline: 2px solid pink;
-		} */
-
-		label {
-			vertical-align: baseline;
-		}
-		
-		input {
-			margin: 3%;
-			
-		}
-
-		textarea {
-			margin: 3%;
-		}
-
-		.Field{
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			padding: 30px;
-			margin-right: 20px;
-		}
-
-		.profile-image{
-			display: flex;
-			justify-content: center;
-			padding-top: 20%; /* TODO: you may want to remove padding when adding the actual pfp */
-			text-align: center;
-			/*position: fixed;*/
-			margin-left: 120%;
-			margin-top: -80%;
-			background-color: #F0F0F0;
-			/* outline: 2px solid blue; 
-			margin:  -600px auto; 
-			margin-right: 140px; */ 
-			/*right: 0; 
-			top: 0; */ 
-			width: 325px;
-			height: 40%;
-			border-radius: 50%;
-		}
-		
-		.btn-class{
-			position: relative;
-			display: flex;
-			justify-content: center;
-			height: 50px;
-			bottom: 100px;
-			margin-top: 10%;
-			/* top: 60px;
-			left: 1000px; */
-		}
-
-		.button {
-            background-color: #BFD8E3; /* Green */
-            border: none;
-            padding: 10px 32px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 25;
-            width: 438px;
-            height: 65px;
-            border-radius: 35px;
-            margin-right: 50px;
-        }
-
-        .button1:hover {
-            box-shadow: 0 12px 16px 0 rgba(0,0,0,0.24),0 17px 50px 0 rgba(0,0,0,0.19);
-        }
-
-		#saveID{
-			position: absolute;
-			width: 200px;
-			height: 50px;
-		}
-		
-		/*
-		.display{
-			display: block;
-			outline: 4px solid blue;
-		}*/
-
-
-	</style>
-	<body class="main" style="background: linear-gradient(to bottom right,#D0E6E6, #DAE1F5);">
-		<div class="nav">
-			Create Account
-		</div>
-		<div class="box">
-			<div class="form">
-				<div class="x-icon">
-					<button onclick="location.href = '..'">
-						<img src="{% static '/icons/x_out.png' %}" class="image"></img>
-					</button>
-				</div>
-				<form method="POST">
-					{% csrf_token %}
-					<div class="display">
-						<!-- Form Fields -->
-						<div class="Field">
-							<label class="user" style="margin-right: 30px;" for="firstid">Name: </label>
-							<input style="background-color: #F0F0F0;" id="firstid" name="firstname" placeholder="Enter First Name" type="text" required>
-							<input style="background-color: #F0F0F0;" id="lastnameid" name="lastname" placeholder="Enter Last Name" type="text" required>
-						</div>
-		
-						<div class="Field">
-							<label class="user" style="margin-right: 35px;" for="">Email: </label>
-							<input style="width: 400px; background-color: #F0F0F0;" type="text" placeholder="Enter Email" name="email" required>
-						</div>
-						<div class="Field">
-							<label class="user" style="margin-right: 50px;" for="">Bio: </label>
-							<textarea style="resize: none; background-color: #F0F0F0;" name="bio" id="" cols="43" rows="4" placeholder="About me..."></textarea>
-							<!-- <input style="width: 535px; height: 100px;" type="text"> -->
-						</div>
-						<div class="Field">
-							<label class="user" for="">Username: </label>
-							<input style="width: 400px; background-color: #F0F0F0;" type="text" placeholder="Create a username" name="username" required>
-						</div>
-						<div class="Field">
-							<label class="user" for="">Password: </label>
-							<input style="width: 400px; background-color: #F0F0F0;" type="password" placeholder="Create a Password" minlength="5" name="password">
-						</div>
-						<div class="Field">
-							<label class="user" for="">Re-Type Password: </label>
-							<input style="width: 400px; background-color: #F0F0F0;" type="password" placeholder="Re-Type Password" minlength="5" name="password-re" required>
-						</div>
-					</div>
-				<div class="profile-image">
-					Click to set Profile Image
-				</div>
-			</div>	
-			<div class="btn-class">
-				<button class="button button1" onclick="confirmation();">Create Account!</button>
-			</div>
-		</form>
-		</div>
-		</div>
-	</body>
-	<Script>
-		function confirmation(){
-			alert("Awesome, you successfully created an account with Homietime! :)");
-		}
-		/*
-		function confirmation(exists){
-			console.log(exists);
-			if (exist == true) {
-				alert("Sorry a user with this username already exists in the database, try again!");
-			} else {
-				alert("Awesome, you successfully created an account with Homietime! :)");
-				document.getElementById("profile-form").submit();
-			}
-		} */
-	</Script>
-</html>
+{% extends "layout.html" %}
+{% block title %}Create an account{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<div class="auth-card wide">
+  <div class="auth-brand">
+    {% include "_mark.html" %}
+    <h1>Create an account</h1>
+    <p class="sub">Your homies add you by your username.</p>
+  </div>
+  <form method="post" class="card" novalidate>
+    {% csrf_token %}
+    <div class="field-row">
+      <div class="field {% if errors.firstname %}has-error{% endif %}">
+        <label for="firstname">First name</label>
+        <input id="firstname" name="firstname" value="{{ values.firstname }}" maxlength="50">
+        {% if errors.firstname %}<div class="field-error">{{ errors.firstname }}</div>{% endif %}
+      </div>
+      <div class="field">
+        <label for="lastname">Last name</label>
+        <input id="lastname" name="lastname" value="{{ values.lastname }}" maxlength="50">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field {% if errors.username %}has-error{% endif %}">
+        <label for="username">Username</label>
+        <input id="username" name="username" value="{{ values.username }}" maxlength="50" autocomplete="username">
+        {% if errors.username %}<div class="field-error">{{ errors.username }}</div>{% endif %}
+      </div>
+      <div class="field {% if errors.email %}has-error{% endif %}">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="{{ values.email }}" maxlength="50">
+        {% if errors.email %}<div class="field-error">{{ errors.email }}</div>{% endif %}
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field {% if errors.password %}has-error{% endif %}">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password">
+        {% if errors.password %}<div class="field-error">{{ errors.password }}</div>{% endif %}
+      </div>
+      <div class="field {% if errors.password_re %}has-error{% endif %}">
+        <label for="password-re">Password again</label>
+        <input id="password-re" name="password-re" type="password" autocomplete="new-password">
+        {% if errors.password_re %}<div class="field-error">{{ errors.password_re }}</div>{% endif %}
+      </div>
+    </div>
+    <div class="field {% if errors.bio %}has-error{% endif %}">
+      <label for="bio">Bio <span class="muted">(optional)</span></label>
+      <textarea id="bio" name="bio" maxlength="300" placeholder="What are you up to this semester?">{{ values.bio }}</textarea>
+      {% if errors.bio %}<div class="field-error">{{ errors.bio }}</div>{% endif %}
+    </div>
+    <button class="btn btn-primary btn-block">Create account</button>
+  </form>
+  <p class="auth-foot">Already have one? <a href="{% url 'login' %}">Log in</a></p>
+</div>
+{% endblock %}

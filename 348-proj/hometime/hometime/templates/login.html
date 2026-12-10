@@ -1,125 +1,26 @@
-{% load static tailwind_tags %} {% tailwind_css %}
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-    <title>login</title>
-	</head>
-	<style>
-
-		.box{
-            position: relative;
-			display: flex;
-			align-items: center;
-			margin: 10px auto;
-			justify-content: center;
-			background-color: white;
-			border-radius: 85px;
-			height: 300px;
-			width: 500px;
-
-            /*right: 650px;
-            top: 400px;*/
-		}
-        .x-icon{
-            display: flex;
-            position: relative;
-            height: 300px;
-            width: 60%;
-            margin: 0 auto;
-            /*
-            top: 60px;
-            left: 550px */
-
-        }
-		.text{
-			display: block;
-			position: relative;
-            height: 270px;
-            width: 300px;
-		}
-
-        .user{
-            position: relative;
-            /* outline: 2px solid green; */
-            width: 100%;
-
-        } 
-		.username{
-            position: relative;
-            margin-top: 10px;
-			margin-bottom: 30px;
-            /* outline: 2px solid green; */
-            width: 100%;
-		}
-
-		#passwordID{
-            position: relative;
-			margin-bottom: 40px;
-            /* outline: 2px solid blue; */
-            width: 100%;
-		}
-        .user{
-            height: 60px;
-        }
-        .pass{
-            height: 60px;
-        }
-
-        .btn{
-            display: flex;
-            position: relative;
-            justify-content: center;
-            align-items: center;
-            /* outline: 2px solid pink; */
-            
-        }
-        #btnID{
-            position: absolute;
-            width: 40%;
-        }
-        .logo{
-            display: relative;
-        }
-        
-
-	</style>
-	<body class="main" style="background: linear-gradient(to bottom right,#D0E6E6, #DAE1F5);">
-
-        <!-- Logo Field -->
-        <div class="x-icon">
-            <img src="{% static '/icons/logo.png' %}" class="image"></img>
-        </div>
-        <form action="" method="post" class="cred-form">
-            {% csrf_token %}
-            <!-- Username and password container -->
-            <div class="box">
-                <div class="text">
-                    <!-- Username Field -->
-                    <div class="username">
-                        <label class="user" for="usernameID">Username</label>
-                        <input style="background-color: #F0F0F0;" type="text" class="user" id="usernameID" name="username" placeholder="Enter your username">    
-                    </div>
-
-                    <!-- Password Field -->
-                    <div class="password">
-                        <label class="passfield" for="passwordID">Password</label>
-                        <input style="background-color: #F0F0F0;" type="password" class="pass" id="passwordID" name="PasswordHash" placeholder="Enter your password">
-                    </div>
-
-                <!-- Button Field -->
-                    <div class="btn">
-                        <button style="background-color: #bfd8e3; color: #574326;" onclick="location.href = '../home/'"class="hover:bg-violet-600 text-white font-bold py-2 px-4 rounded-full" id="btnID"> login</button>
-                    </div>
-                </div>
-            </div>
-        </form>
-        
-        <div class="create" style="display: flex; justify-content: center;">
-            <button onclick="location.href = '../createAccount/'">
-                No Account? No Problem, Create an Account by clicking me!
-            </button>
-        </div>
-
-
-	</body>
-</html>
+{% extends "layout.html" %}
+{% block title %}Log in{% endblock %}
+{% block main_class %}auth{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <div class="auth-brand">
+    {% include "_mark.html" %}
+    <h1>Homie Time</h1>
+    <p class="sub">Put your week on a calendar, then find time to hang out.</p>
+  </div>
+  <form method="post" class="card">
+    {% csrf_token %}
+    {% if error %}<div class="form-error">{{ error }}</div>{% endif %}
+    <div class="field">
+      <label for="usernameID">Username</label>
+      <input id="usernameID" name="username" value="{{ username }}" autocomplete="username" autofocus required>
+    </div>
+    <div class="field">
+      <label for="passwordID">Password</label>
+      <input id="passwordID" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn btn-primary btn-block" id="btnID">Log in</button>
+  </form>
+  <p class="auth-foot">New here? <a href="{% url 'createAccount' %}">Create an account</a></p>
+</div>
+{% endblock %}

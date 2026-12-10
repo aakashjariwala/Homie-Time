@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{% block title %}{% if event %}Edit event{% else %}New event{% endif %}{% endblock %}
+{% block content %}
+<div class="narrow" style="margin:0 auto">
+  <div class="page-head">
+    <div>
+      <h1>{% if event %}Edit {{ event.name }}{% else %}New event{% endif %}</h1>
+      <p class="sub">{% if event %}Changes show up for your homies right away.{% else %}Your homies see it when they look for time with you.{% endif %}</p>
+    </div>
+  </div>
+  <form method="post" class="card" novalidate>
+    {% csrf_token %}
+    <div class="field-row">
+      <div class="field {% if errors.name %}has-error{% endif %}">
+        <label for="name">Name</label>
+        <input id="name" name="name" value="{{ values.name }}" maxlength="50" placeholder="CS 348 lecture" autofocus>
+        {% if errors.name %}<div class="field-error">{{ errors.name }}</div>{% endif %}
+      </div>
+      <div class="field {% if errors.type %}has-error{% endif %}">
+        <label for="type">Type</label>
+        <input id="type" name="type" value="{{ values.type }}" maxlength="50" list="types" placeholder="Class, Workout, Study…">
+        <datalist id="types">{% for t in types %}<option value="{{ t }}">{% endfor %}</datalist>
+        {% if errors.type %}<div class="field-error">{{ errors.type }}</div>{% endif %}
+      </div>
+    </div>
+    <div class="field-row-3">
+      <div class="field {% if errors.day %}has-error{% endif %}">
+        <label for="day">Day</label>
+        <input id="day" name="day" type="date" value="{{ values.day }}">
+        {% if errors.day %}<div class="field-error">{{ errors.day }}</div>{% endif %}
+      </div>
+      <div class="field {% if errors.start_time %}has-error{% endif %}">
+        <label for="start_time">Starts</label>
+        <input id="start_time" name="start_time" type="time" value="{{ values.start_time }}">
+        {% if errors.start_time %}<div class="field-error">{{ errors.start_time }}</div>{% endif %}
+      </div>
+      <div class="field {% if errors.end_time %}has-error{% endif %}">
+        <label for="end_time">Ends</label>
+        <input id="end_time" name="end_time" type="time" value="{{ values.end_time }}">
+        {% if errors.end_time %}<div class="field-error">{{ errors.end_time }}</div>{% endif %}
+      </div>
+    </div>
+    <div class="field {% if errors.notes %}has-error{% endif %}">
+      <label for="notes">Notes <span class="muted">(optional)</span></label>
+      <textarea id="notes" name="notes" maxlength="300" placeholder="Room, what to bring…">{{ values.notes }}</textarea>
+      {% if errors.notes %}<div class="field-error">{{ errors.notes }}</div>{% endif %}
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-ghost" href="{% url 'view' %}{% if values.day %}?day={{ values.day }}{% endif %}">Cancel</a>
+      <button class="btn btn-primary" id="saveEvent">{% if event %}Save changes{% else %}Add event{% endif %}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

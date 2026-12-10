@@ -21,27 +21,23 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('index/', views.index, name="index"),
 
     path('', views.login, name="login"),
-    path('profile/', views.profile, name="profile"),
+    path('logout/', views.logout, name="logout"),
     path('createAccount/', views.createAccount, name="createAccount"),
+    path('profile/', views.profile, name="profile"),
     path('editprofileimage/', views.editprofileimage, name="editprofileimage"),
-    
-    path('deleteEvent/<event_id>', views.deleteEvent, name='deleteEvent'),
-    path('editEvent/<event_id>', views.editEvent, name='editEvent'),
-    path('createEvent/', views.createEvent, name='createEvent'),
 
     path('home/', views.home, name="home"),
     path('view/', views.viewcal, name="view"),
 
+    path('createEvent/', views.createEvent, name='createEvent'),
+    path('editEvent/<event_id>', views.editEvent, name='editEvent'),
+    path('deleteEvent/<event_id>', views.deleteEvent, name='deleteEvent'),
+
     path('homielist/', views.homielist, name='homielist'),
+    path('homies/<str:username>/', views.viewHomie, name="viewHomie"),
     path('findtime/', views.findtime, name='findtime'),
-    path('viewHomie', views.viewHomie, name="viewHomie"),
-
-
-    path('test_post/', views.test_post, name="testpost"),
-    
 
     path("__reload__/", include("django_browser_reload.urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

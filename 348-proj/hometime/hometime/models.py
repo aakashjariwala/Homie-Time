@@ -1,12 +1,11 @@
 from django.db import models
-from django.contrib.auth.models import AbstractUser
 import uuid
 
 class User(models.Model):
     firstname = models.CharField(max_length=50)
     lastname = models.CharField(max_length=50)
     username = models.CharField(max_length=50, unique=True)
-    passwordHash = models.CharField(max_length=25)
+    passwordHash = models.CharField(max_length=128)
     email = models.CharField(max_length=50)
     bio = models.CharField(max_length=300)
     profile_pic = models.ImageField(null=True, blank=True, upload_to="img/%y")
