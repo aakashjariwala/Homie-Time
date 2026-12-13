@@ -13,6 +13,7 @@ PEOPLE = [
     ("jordan", "Jordan", "Ellis", "Pickup basketball at the Co-Rec, Tuesdays and Thursdays."),
     ("priya", "Priya", "Patel", "Chem major. Library 3rd floor is my second home."),
     ("sam", "Sam", "Okafor", "Intramural soccer captain. Ask me about Friday games."),
+    ("leo", "Leo", "Park", "New on the third floor. Always up for board games."),  # not a homie yet, so you can add someone
 ]
 
 # username, day offset, name, type, start, end, notes
@@ -33,6 +34,7 @@ EVENTS = [
     ("maya", 0, "Climbing", "Workout", "18:00", "19:30", "Bouldering wall"),
     ("maya", 1, "Office hours", "Meeting", "15:00", "16:00", ""),
     ("jordan", 0, "Pickup basketball", "Sports", "19:00", "20:30", "Co-Rec court 2"),
+    ("priya", 0, "Lunch with Alex", "Social", "12:00", "13:00", "Union food court"),
     ("priya", 0, "Library", "Study", "14:00", "17:00", "3rd floor"),
     ("sam", 2, "Intramural soccer", "Sports", "19:00", "20:00", "Field 3"),
 ]
