@@ -4,7 +4,8 @@ __pycache__/
 .venv/
 venv/
 
-# Local data (demo mode and uploads)
+# Local data (databases and uploads)
+348-proj/hometime/db.sqlite3
 348-proj/hometime/demo.sqlite3
 348-proj/hometime/demo-media/
 
