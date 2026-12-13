@@ -1,0 +1,5 @@
+flowchart LR
+  browser["Browser<br/>(server-rendered pages)"] -->|session cookie| check["Signed-in check"]
+  check --> views["Django views"]
+  views -->|Django ORM| db[("SQLite<br/>User, Friend, Event")]
+  views --> tl["Timeline<br/>(times to positions)"]
