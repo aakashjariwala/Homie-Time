@@ -1,113 +1,131 @@
 <div align="center">
 
-<img src="348-proj/hometime/theme/static/icons/logo.png" alt="Homie Time logo" width="220">
+<img src="348-proj/hometime/theme/static/icons/logo.png" alt="Homie Time logo" width="200">
 
 # Homie Time
 
-**A web app for finding time to hang out. Put your classes and plans on a calendar, add your friends, then pick a friend and a day to see both schedules side by side. Built by a team of four for CS 348 (databases) at Purdue, in Django and SQLite, remastered in 2026.**
+**A web app for finding time to hang out. Put your classes and plans on a calendar, add your friends, then see your day next to theirs and spot when you're both free. Four of us built it for CS 348 (databases) in fall 2022, and I fixed it up in 2026.**
 
-[Run it](#run-it) · [How it works](#how-it-works) · [2026 remaster](#2026-remaster) · [Team](#team)
+[Demo](#demo) · [Run it](#run-it) · [How it works](#how-it-works) · [Limits](#limits) · [Team](#team)
 
 [![CI](https://github.com/aakashjariwala/Homie-Time/actions/workflows/ci.yml/badge.svg)](https://github.com/aakashjariwala/Homie-Time/actions/workflows/ci.yml)
-![Django](https://img.shields.io/badge/Django_4-092E20?logo=django&logoColor=white)
+![Django 4](https://img.shields.io/badge/Django_4-092E20?logo=django&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 
-<img src="docs/readme/hero.png" alt="The calendar page: upcoming events grouped by day, each with a colored type tag and Edit and Delete buttons, next to a month calendar with dots on days that have events" width="100%">
+<img src="docs/readme/hero.png" alt="The calendar page: upcoming events grouped by day, each with a colored type tag, next to a month calendar with dots on the days that have events" width="100%">
 
 </div>
 
-<sub>Screenshots use the demo data from <code>seed_demo</code>: made-up people and events.</sub>
+## Why
 
-> **This is the 2026 remaster.** The version we turned in for CS 348 is kept unchanged on the [`college` branch](https://github.com/aakashjariwala/Homie-Time/tree/college) (tag `college-final`). [What changed](#2026-remaster).
-
-## What it does
-
-- **Your calendar.** Add events with a type, day, start and end time, and notes. The calendar page lists them by day, with a month view: pick a day to see only that day.
-- **Homies.** Add friends by username, open their profile, or remove them.
-- **Find Homie Time.** Pick a friend and a day, and see both schedules on one timeline, so the gaps where you're both free stand out.
-- **Accounts and profiles.** Sign up, log in, and edit your name, email, bio and profile picture.
-
-<p align="center">
-  <img src="docs/readme/findtime.png" alt="Find Homie Time: your day and Maya's day on one timeline from 8 AM to 10 PM, with each event as a colored block" width="49%">
-  <img src="docs/readme/home.png" alt="Home: today's events, the next six days, shortcuts to Find Homie Time, New event and Homies, and your homies' avatars" width="49%">
-</p>
+Finding an hour when you and a friend are both free usually takes a string of texts. If both your schedules are already in one place, you can just look.
 
 ## Demo
 
-<img src="docs/readme/demo.gif" alt="Logging in, opening the calendar and picking today, then comparing the day with Maya on Find Homie Time" width="100%">
+<picture>
+  <source type="image/avif" srcset="docs/readme/demo.avif">
+  <img src="docs/readme/demo.webp" alt="Gym joins a list of three events for the day. Priya is picked from four friends. Both days line up side by side, with a gap from 6 to 8 PM, and Dinner with Priya goes into it" width="100%">
+</picture>
+
+<sub>Everything here is the app's own screens with its demo data: made-up people and events.</sub>
+
+## What it does
+
+**See when you're both free.** Pick a friend and a day, and both schedules line up on one timeline.
+
+<img src="docs/readme/feature-gap.png" alt="Two schedules side by side from 2 PM: Gym and Problem set 6 on the left, Library on the right. Labels: 'Priya's day' and 'Both free, 6 to 8'" width="100%">
+
+**Keep your week in one place.** Dots show which days have something on, up to three per day.
+
+<img src="docs/readme/feature-month.png" alt="The month calendar for December 2026 with the 13th picked. Labels: 'Pick a day, see only that day' and 'A color for each type'" width="100%">
+
+**Add a friend in one step.** Their events are ready to compare right away.
+
+<img src="docs/readme/feature-homies.png" alt="The Add a homie form with the username leo typed in. Label: 'All you need is a username'" width="100%">
+
+**And the rest:**
+- Events have a type, a day, a start and end time, and notes. You can edit or delete your own.
+- The home page shows today, the next six days and your friends.
+- Profiles have a photo and a bio. Without a photo, you get your initials on a color.
 
 ## Run it
 
-Needs Python 3.9+.
+You need Python 3.9 to 3.12 on macOS or Linux (on Windows, use WSL). Demo mode fills its own database with made-up people and events.
 
 ```bash
+git clone https://github.com/aakashjariwala/Homie-Time.git
+cd Homie-Time
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
 cd 348-proj/hometime
-pip install -r ../../requirements.txt
-
-# Demo mode: its own SQLite file (demo.sqlite3) with made-up people and events
 python manage.py migrate --settings=hometime.demo_settings
 python manage.py seed_demo --settings=hometime.demo_settings
 python manage.py runserver --settings=hometime.demo_settings
 ```
 
-Open http://localhost:8000 and log in as `demo` / `homietime`. Run `seed_demo` again any time to reset the demo data.
+Open http://localhost:8000 and log in as `demo` / `homietime`. To try adding a friend, use the username `leo`. Run `seed_demo` again to reset the data.
 
-Without `--settings`, the app uses the `db.sqlite3` file from the course.
+**To use it with your own data,** leave out `--settings` and skip `seed_demo`. That makes an empty `db.sqlite3`, and you sign up from the login page.
 
-It runs with a placeholder secret key on your machine. Anywhere else, set `DJANGO_SECRET_KEY`.
-
-Run the tests with `python manage.py test hometime`.
-
-The 2026 pages are styled by one plain stylesheet, `theme/static/css/app.css`, so there's no CSS build step. (The Tailwind setup from 2022 is still in `theme/static_src/`, but the new pages don't use it.)
+**To run the tests:** `python manage.py test hometime`
 
 ## How it works
 
-A single Django app (`348-proj/hometime/hometime/`) with server-rendered templates.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/architecture-dark.svg">
+  <img src="docs/readme/architecture-light.svg" alt="How the parts connect: the browser sends a session cookie, a signed-in check runs first, then a Django view reads and writes SQLite through the ORM. For Find Homie Time, the view also turns event times into positions on the timeline." width="100%">
+</picture>
+
+One Django app, in `348-proj/hometime/hometime/`, that sends finished HTML. The only JavaScript is the "are you sure?" before you delete something.
 
 | Path | What it is |
 |---|---|
-| `models.py` | Three tables: `User`, `Friend` and `Event`, with indexes on usernames, event IDs and days. |
-| `views.py` | One view per page: login and sign-up, profile, calendar (create, edit, delete events), friends and Find Homie Time. Pages check you're signed in, events can only be changed by their owner, and writes run inside transactions. |
-| `database_actions.py` | Raw SQL with parameterized queries (prepared statements), for inserting default users. |
-| `templates/` | The pages. They share one layout (`layout.html`) with the top bar, and small partials for avatars and event rows. |
-| `templatetags/homie.py` | Template filters: initials avatars, 12-hour times and a color per event type. |
-| `tests.py` | Django tests for sign-in, events, homies, Find Homie Time and the profile. |
-| `migrations/` | The schema's history over the semester. |
-| `management/commands/seed_demo.py`, `demo_settings.py` | Demo mode: a separate database filled with sample data. |
+| `models.py` | Three tables, `User`, `Friend` and `Event`, with indexes on usernames, event IDs and days. |
+| `views.py` | One view per page. Pages check that you're signed in, and only an event's owner can change it. |
+| `templates/` | The pages, with one shared layout and small pieces for avatars and event rows. |
+| `templatetags/homie.py` | Initials, 12-hour times, and a color per event type. |
+| `tests.py` | 13 tests for sign-in, events, friends, the timeline and profiles. GitHub Actions runs them on every pull request. |
+| `demo_settings.py`, `management/commands/seed_demo.py` | Demo mode, on its own database. |
+| `theme/static/css/app.css` | The whole 2026 design in one plain file, so there's no CSS build. The 2022 Tailwind setup is still in `theme/static_src/`, unused. |
+
+## What was hard
+
+- **Lining up two days.** The 2022 page showed two separate lists, so you had to work out the gaps yourself. Now the server turns each start and end time into a position and a height on one shared scale. It runs from 8 AM to 10 PM and stretches if either of you has something earlier or later.
+- **Fixing passwords without locking anyone out.** We stored them as SHA-1 with no salt, which is quick to crack. You can't turn an old hash into a safer one without the password, so the app accepts the old one once, at your next login, and saves a salted one in its place.
+- **Four people, one file.** Almost half of our 57 commits landed on one day, two days before we turned it in, and most of the app's logic lives in `views.py`. Bugs slipped through: the calendar page still said "Events for Day MM/DD/YYYY:" when we submitted it.
 
 ## 2026 remaster
 
-In 2026 I came back to this project to fix what was broken and give it a UI I'd want to show. No new features: the same pages, working properly.
+The version we turned in is on the [`college`](../../tree/college) branch (tagged `college-final`). Since then I've given every page one shared layout and a dark theme, added the tests, and fixed these:
 
-**Bugs fixed**
+- **Privacy:** anyone signed in could edit or delete anyone's event by its ID, and logging out didn't end your session.
+- **Calendar:** the month view and date picker did nothing, and deleting an event left you on an empty page, with no question first.
+- **Events:** two people couldn't both have a "Gym" at 5:00, and an event could end before it started.
+- **Pages:** they crashed if you weren't signed in, errors were bare text, and "success" popped up even when saving failed.
+- **Profiles:** edits were saved through the page's address, so opening a certain link could change your profile. You could also add yourself as a friend.
 
-- The calendar page said "Events for Day MM/DD/YYYY:" because the placeholder was never filled in, and its month calendar and date picker did nothing. The month view is now built on the server, shows which days have events, and picking a day lists only that day.
-- Deleting an event loaded an empty calendar page, and it happened on a plain link with no confirmation. It's now a confirmed form that sends you back where you were.
-- Anyone signed in could edit or delete anyone's event by its ID. Events can now only be changed by their owner.
-- Pages crashed if you weren't signed in, and Log out didn't end the session.
-- Errors were bare text pages ("you got played fool"). They're now shown inline on the form.
-- The "success" pop-ups appeared as soon as you clicked, before the server answered, even when it failed.
-- Two people couldn't both have a "Gym" event at 5:00, because the duplicate check spanned every user. An event could also end before it started.
-- You could add yourself as a friend.
-- Profile edits were saved through the page's URL, so loading the profile with the right query string changed it.
-- Passwords were stored as unsalted SHA-1. New passwords use Django's salted hasher, and old ones are upgraded the next time that person signs in.
+## Limits
 
-**UI**
+This is a class project to run on your own computer. **Don't put it online as it is:**
 
-One layout for every page, with a top bar (Home, Calendar, Homies, Find time, New event, your avatar, Log out) and a dark theme in the logo's green. Events get a color per type, people without a photo get an initials avatar, and Find Homie Time shows both days on one hour-by-hour timeline instead of two lists.
+- Adding a friend needs no approval. Anyone who knows your username can see your events and your email.
+- Debug mode is always on, and the secret key is a placeholder unless you set `DJANGO_SECRET_KEY`.
 
-**Tested**
+Smaller things:
 
-13 Django tests cover sign-in and sign-up, the calendar's day view, creating, editing and deleting events (including someone else's), adding and removing homies, Find Homie Time and the profile. CI runs them on every push.
+- You find the gaps by eye. The app doesn't suggest times, and it compares two people at a time.
+- Events don't repeat, so a weekly class has to be added for each day.
+- On a phone-sized screen, the menu links are hidden. You get around from the home page.
+- Days and times are saved as text, like in the 2022 version.
 
-**Still rough**
-
-- Friends are one-way: adding someone lets you see their events without them adding you back.
-- Event days and times are stored as text, as in the original schema.
-- The settings file still has `DEBUG = True` and a development secret key unless you set `DJANGO_SECRET_KEY`, and it has only ever run locally.
-- An early 2022 copy of the project is still in the top-level `hometime/` folder, unused.
+The first one to fix is friend requests, since that's what makes sharing a schedule safe.
 
 ## Team
 
-Built in fall 2022 by [Sujal Timilsina](https://github.com/Stimils02), [Rebecca Williams](https://github.com/rwilliams4746), Amrita Vivek and Aakash Jariwala. I worked across the frontend and backend. In 2026 I did the remaster above on my own.
+Built in fall 2022 by four students. Who did what, from the commit history:
+
+- **[Sujal Timilsina](https://github.com/Stimils02):** project setup, login and sign-up, friends, profiles, and merging everyone's work.
+- **[Rebecca Williams](https://github.com/rwilliams4746):** the home and calendar pages, and most of the 2022 design.
+- **Amrita Vivek:** events, from the database table to adding, editing and deleting them.
+- **[Aakash Jariwala](https://github.com/aakashjariwala):** Find Homie Time, the page that compares two schedules. Then the 2026 remaster.
